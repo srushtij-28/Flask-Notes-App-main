@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Notes App</title>
+</head>
+<body>
+
+    <h1>Notes App</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="content" required>
+        <button type="submit">Add Note</button>
+    </form>
+
+    <hr>
+
+    {% for note in notes %}
+        <p>
+            {{ note[1] }}
+
+            <a href="/delete/{{ note[0] }}">
+                Delete
+            </a>
+        </p>
+    {% endfor %}
+
+</body>
+</html>
